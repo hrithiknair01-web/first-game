@@ -1,0 +1,66 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    background-color:#1F2937;
+    color:white;
+}
+
+.header{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-weight: Bold;
+    font-size:30px;
+    
+}
+
+.button{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    gap:20px;
+    height :200px;
+    
+}
+
+.Rock{
+    background-color: white;
+    color:black;
+    padding:50px;
+    margin:90px;
+    text-align:center;
+    font-size: 50px;
+    border-radius:9px;
+    border:3px solid orange;
+}
+
+
+.Paper{
+    background-color: white;
+    color:black;
+    padding:50px;
+    margin:90px;
+    text-align:center;
+    font-size: 50px;
+    border-radius:9px;
+    border:3px solid orange;
+}
+
+
+.Scissor{
+    background-color: white;
+    color:black;
+    padding:50px;
+    margin:90px;
+    text-align:center;
+    font-size: 50px;
+    border-radius:9px;
+    border:3px solid orange;
+}
+
+.result{
+    text-align:center;
+}

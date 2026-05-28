@@ -1,56 +1,70 @@
-
 let humanscore = 0
 let computerscore = 0
+let rounds = 0 
 
 function getcomputerchoice(){
-    const choice = ["rock","paper","scissor"];
+    const choice = ["Rock","Paper","Scissor"];
     let computerchoice = choice[Math.floor(Math.random() * 3)];
     return computerchoice;
+}
+
+function gethumanchoice(humanchoice){
+    const choice = ["Rock","Paper","Scissor"];
+    const lower = humanchoice;
+
+    if (choice.includes(lower)){
+        return lower;
+    }else {
+        alert("Invalid choice! Please refresh and try again.");
+        return null;
     }
-    
- 
+}
 
-    function gethumanchoice(){
-        const choice = ["rock","paper","scissor"];
-        const humanchoice = prompt("choose one rock,paper,scissor");
-        const lower = humanchoice.toLowerCase();
 
-        if (choice.includes(lower)){
-            return lower;
-        }else {
-            alert("Invalid choice! Please refresh and try again.");
-            return null;
-
-        }
-        
-    }
-
-for(let i = 0;i < 5;i ++){
-    
-    const humanselection = gethumanchoice();
-    console.log(humanselection)
+function playRound(humanchoice){
+    if (rounds >= 5) return;
+    rounds++;
+   
+    const humanselection = gethumanchoice(humanchoice);
     const computerselection = getcomputerchoice();
-    console.log(computerselection)
 
+    let resultMessage = "";
 
     if (humanselection === computerselection) {
-        console.log(`It's a tie! Both chose ${humanselection}.`);
+        resultMessage = `It's a tie! Both chose ${humanselection}.`;
         
     } else if (
-        (humanselection === "rock" && computerselection === "scissor") ||
-        (humanselection === "paper" && computerselection === "rock") ||
-        (humanselection === "scissor" && computerselection === "paper")
-        
+        (humanselection === "Rock" && computerselection === "Scissor") ||
+        (humanselection === "Paper" && computerselection === "Rock") ||
+        (humanselection === "Scissor" && computerselection === "Paper")
     ) {
-        humanscore ++;
-        console.log(`You win! ${humanselection} beats ${computerselection}.`);
+        humanscore++;
+        resultMessage = `You win! ${humanselection} beats ${computerselection}.`;
         
     } else {
-        computerscore ++;
-        console.log(`You lose! ${computerselection} beats ${humanselection}.`);
+        computerscore++;
+        resultMessage = `You lose! ${computerselection} beats ${humanselection}.`;
     }
 
-
+    document.getElementById("result-text").textContent = resultMessage;
+    document.getElementById("score-text").textContent = `Score - You: ${humanscore} : Computer: ${computerscore}`;
+    if (humanscore === 5 || computerscore === 5 || rounds === 5) {
+        if (humanscore > computerscore) {
+            document.getElementById("result-text").textContent = "🎉 You won the game!";
+        } else if (computerscore > humanscore) {
+            document.getElementById("result-text").textContent = "💀 Computer won the game!";
+        } else {
+            document.getElementById("result-text").textContent = "It's a draw!";
+        }
+            buttons.forEach(btn => btn.disabled = true);
     }
 
-console.log(`${humanscore} : ${computerscore}`)
+}
+
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        playRound(button.textContent);
+    });
+});
